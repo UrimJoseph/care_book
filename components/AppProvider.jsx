@@ -197,7 +197,7 @@ export function AppProvider({ children }) {
   const openAuth = (mode, after) => setDialog({ type: 'auth', mode, after });
   const openBooking = (d) => {
     if (!user) {
-      openAuth('in', () => setDialog({ type: 'book', d }));
+      openSignInPrompt('book an appointment', () => setDialog({ type: 'book', d }));
       return;
     }
     setDialog({ type: 'book', d });
