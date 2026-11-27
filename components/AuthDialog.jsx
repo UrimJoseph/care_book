@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useApp } from './AppProvider';
 import Field from './Field';
+import HumanCheck from './HumanCheck';
 import { hashPw } from '../lib/auth';
 
 // Sign in / create account. `after` runs once the person is signed in.
@@ -13,6 +14,7 @@ export default function AuthDialog({ mode: startMode, after }) {
   const [pw, setPw] = useState('');
   const [pw2, setPw2] = useState('');
   const [err, setErr] = useState('');
+  const [human, setHuman] = useState(false);
   const up = mode === 'up';
 
   async function go() {
@@ -23,6 +25,7 @@ export default function AuthDialog({ mode: startMode, after }) {
       if (pw && pw.length < 6) e.push('Password must be at least 6 characters.');
       if (pw && pw !== pw2) e.push('Passwords do not match.');
       if (n.length > 1 && users[key]) e.push('An account with that name already exists. Try signing in.');
+      if (!human) e.push('Please tick “I’m not a robot”.');
     } else if (n.length > 1 && !users[key]) e.push('No account found with that name. Create one first.');
     if (e.length) {
       setErr(e.join(' '));
@@ -49,6 +52,7 @@ export default function AuthDialog({ mode: startMode, after }) {
   const switchMode = () => {
     setMode(up ? 'in' : 'up');
     setErr('');
+    setHuman(false);
   };
 
   return (
@@ -67,6 +71,7 @@ export default function AuthDialog({ mode: startMode, after }) {
         <Field label="Full name *" id="an" autoComplete="name" autoFocus value={name} onChange={(e) => setName(e.target.value)} onKeyDown={enter} />
         <Field label="Password *" id="ap" type="password" autoComplete={up ? 'new-password' : 'current-password'} value={pw} onChange={(e) => setPw(e.target.value)} onKeyDown={enter} />
         {up && <Field label="Confirm password *" id="ap2" type="password" autoComplete="new-password" value={pw2} onChange={(e) => setPw2(e.target.value)} onKeyDown={enter} />}
+        {up && <HumanCheck onChange={setHuman} />}
         <p className="err" role="alert">{err}</p>
         <button className="btn" id="aok" type="button" onClick={go}>{up ? 'Create account' : 'Sign in'}</button>
         <p className="sm" style={{ margin: 0, textAlign: 'center' }}>

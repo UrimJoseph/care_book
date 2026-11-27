@@ -221,3 +221,15 @@ svg.ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;strok
 .gate .perks .ic{width:20px;height:20px;color:var(--teal);flex:none}
 .gate .btnrow{justify-content:center;width:100%;margin-top:4px}
 .gate .btnrow .btn{min-width:150px}
+
+/* "I'm not a robot" check */
+.hc{touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px;box-shadow:0 1px 3px rgba(18,38,58,.08)}
+.hc:hover{border-color:var(--teal)}
+.hcbox{width:28px;height:28px;flex:none;border:2px solid #9aa7b2;border-radius:4px;background:var(--card);display:grid;place-items:center;transition:border-color .2s,background .2s}
+.hc.ok .hcbox{border-color:#1e9e63;background:#1e9e63}
+.hcbox svg{width:20px;height:20px}
+.hcspin{width:20px;height:20px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--teal);animation:hcspin .7s linear infinite}
+@keyframes hcspin{to{transform:rotate(360deg)}}
+.hclabel{font-weight:500;flex:1}
+.hcbrand{display:grid;justify-items:center;gap:2px;color:var(--teal);font-size:10px;color:var(--mute)}
+.hcbrand svg{width:26px;height:26px;color:var(--teal)}
