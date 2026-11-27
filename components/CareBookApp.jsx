@@ -12,6 +12,7 @@ import About from './About';
 import Contact from './Contact';
 import Modal from './Modal';
 import AuthDialog from './AuthDialog';
+import SignInPrompt from './SignInPrompt';
 import BookingDialog from './BookingDialog';
 import CancelDialog from './CancelDialog';
 import ProfileDialog from './ProfileDialog';
@@ -43,6 +44,7 @@ function Shell() {
       {dialog && (
         <Modal key={dialog.type} onClose={closeDialog}>
           {dialog.type === 'auth' && <AuthDialog mode={dialog.mode} after={dialog.after} />}
+          {dialog.type === 'signin' && <SignInPrompt what={dialog.what} after={dialog.after} />}
           {dialog.type === 'book' && <BookingDialog d={dialog.d} />}
           {dialog.type === 'cancel' && <CancelDialog id={dialog.id} />}
           {dialog.type === 'profile' && <ProfileDialog />}

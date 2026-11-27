@@ -202,6 +202,7 @@ export function AppProvider({ children }) {
     }
     setDialog({ type: 'book', d });
   };
+  const openSignInPrompt = (what, after) => setDialog({ type: 'signin', what, after });
   const openCancel = (id) => setDialog({ type: 'cancel', id });
   const openProfile = () => setDialog({ type: 'profile' });
   const openReading = () => setDialog({ type: 'reading' });
@@ -226,7 +227,7 @@ export function AppProvider({ children }) {
     users: store ? store.users : {},
     DB, user, count,
     view, show, theme, toggleTheme, navOpen, setNavOpen,
-    dialog, closeDialog, openAuth, openBooking, openCancel, openProfile, openReading,
+    dialog, closeDialog, openAuth, openSignInPrompt, openBooking, openCancel, openProfile, openReading,
     toastMsg, toast,
     findReq, goFind,
     tourOn, startTour, endTour,

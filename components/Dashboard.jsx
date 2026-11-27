@@ -21,7 +21,7 @@ function Tile({ label, icon, extra, children }) {
 }
 
 export default function Dashboard() {
-  const { user, DB, openAuth, openProfile, openReading, openCancel, setPhoto, removePhoto, loadSample, clearSample, toast } = useApp();
+  const { user, DB, openAuth, openSignInPrompt, openProfile, openReading, openCancel, setPhoto, removePhoto, loadSample, clearSample, toast } = useApp();
   const fileRef = useRef(null);
 
   const P = DB.profile;
@@ -50,6 +50,12 @@ export default function Dashboard() {
   );
   ev.sort((x, y) => new Date(y.t) - new Date(x.t));
 
+  // Guests see the buttons, but must sign in before using them
+  const needUser = (what, run, after) => {
+    if (user) run();
+    else openSignInPrompt(what, after);
+  };
+
   const onPhoto = async (e) => {
     const f = e.target.files[0];
     e.target.value = '';
@@ -68,13 +74,13 @@ export default function Dashboard() {
     <div id="dash" style={{ marginTop: 18 }}>
       {!user && (
         <div className="card" style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 16 }}>
-          <span>You’re browsing as a guest. Sign in to save your profile and book appointments.</span>
+          <span>You’re browsing as a guest. Sign in to edit your profile, add readings and book appointments.</span>
           <button className="btn" type="button" onClick={() => openAuth('in')}>Sign in</button>
         </div>
       )}
 
       <div className="card prof">
-        <button className="pav" type="button" aria-label="Change profile photo" onClick={() => fileRef.current.click()}>
+        <button className="pav" type="button" aria-label="Change profile photo" onClick={() => needUser('change your profile photo', () => fileRef.current.click())}>
           {P.photo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={P.photo} alt="Your profile photo" />
@@ -90,9 +96,9 @@ export default function Dashboard() {
           {P.notes && <div className="sm">Allergies / conditions: {P.notes}</div>}
         </div>
         <div className="btnrow">
-          {P.photo && <button className="btn ghost" type="button" onClick={removePhoto}>Remove photo</button>}
-          <button className="btn ghost" type="button" onClick={openProfile}>Edit profile</button>
-          <button className="btn" type="button" onClick={openReading}>Add reading</button>
+          {P.photo && <button className="btn ghost" type="button" onClick={() => needUser('change your profile photo', removePhoto)}>Remove photo</button>}
+          <button className="btn ghost" type="button" onClick={() => needUser('edit your profile', openProfile, openProfile)}>Edit profile</button>
+          <button className="btn" type="button" onClick={() => needUser('add a reading', openReading, openReading)}>Add reading</button>
         </div>
       </div>
 

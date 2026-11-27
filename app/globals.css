@@ -208,3 +208,16 @@ svg.ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;strok
 .orbl{width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:42px;flex:none}
 .cam .ic{width:14px;height:14px}
 .lnk{background:none;border:0;color:var(--teal-d);font-weight:600;cursor:pointer;padding:0;text-decoration:underline;font-size:inherit}
+
+/* Sign-in prompt shown to guests */
+.gate{position:relative;display:grid;justify-items:center;gap:12px;text-align:center;padding:14px 6px 4px}
+.gate .x{position:absolute;right:0;top:0}
+.gate .badge{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;color:#fff;margin:10px 0 12px;background:linear-gradient(135deg,var(--teal),#3a7bd5);box-shadow:0 12px 28px rgba(23,128,138,.35),0 0 0 10px var(--mint)}
+.gate .badge svg{width:38px;height:38px}
+.gate h2{font-size:28px}
+.gate>p{margin:0;color:var(--mute);max-width:38ch}
+.gate .perks{list-style:none;margin:6px 0 4px;padding:14px 18px;display:grid;gap:8px;text-align:left;font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:14px;width:100%}
+.gate .perks li{display:flex;gap:10px;align-items:center}
+.gate .perks .ic{width:20px;height:20px;color:var(--teal);flex:none}
+.gate .btnrow{justify-content:center;width:100%;margin-top:4px}
+.gate .btnrow .btn{min-width:150px}
